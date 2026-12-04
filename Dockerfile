@@ -1,5 +1,12 @@
 FROM ghcr.io/sdr-enthusiasts/docker-baseimage:python
 
+# The cache key for the apt-get upgrade below. Docker checksums an ADDed URL on
+# every build, so this step reruns when Debian publishes a security fix or a
+# point release, and stays cached otherwise. A plain `docker build` used to
+# reuse the old upgrade. The base image is Debian 12; change the codename with it.
+ADD http://deb.debian.org/debian-security/dists/bookworm-security/InRelease /var/lib/apt/security-InRelease
+ADD http://deb.debian.org/debian/dists/bookworm/InRelease /var/lib/apt/main-InRelease
+
 RUN set -x && \
 # define packages needed for installation and general management of the container:
     TEMP_PACKAGES=() && \
